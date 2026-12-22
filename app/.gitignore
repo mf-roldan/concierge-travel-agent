@@ -1,0 +1,14 @@
+.env
+.adk/
+# Secrets & local env files (NEVER commit)
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+
+# Python / ADK local artifacts
+.venv/
+venv/
+__pycache__/
+*.pyc

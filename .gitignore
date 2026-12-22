@@ -1,0 +1,23 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Google Cloud SDK
+google-cloud-sdk/
+
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*.json
+
+# macOS
+.DS_Store
+
+# ADK and caches
+.adk/
+__pycache__/
+*.pyc
