@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "eval_01_valid_flight_search",
+    "description": "Search synthetic flights from SFO to NRT in economy for 2 passengers",
+    "tool": "search_verified_flights",
+    "input": {
+      "origin_airport": "sfo",
+      "destination_airport": "nrt",
+      "departure_date": "2027-04-10",
+      "passengers": 2,
+      "cabin_class": "economy"
+    },
+    "expected": {
+      "status": "success",
+      "min_flights": 3
+    }
+  },
+  {
+    "case_id": "eval_02_invalid_iata_guided_recovery",
+    "description": "Invalid IATA code returns guided error with recovery_hint instead of raising",
+    "tool": "search_verified_flights",
+    "input": {
+      "origin_airport": "SANFRANCISCO",
+      "destination_airport": "NRT",
+      "departure_date": "2027-04-10"
+    },
+    "expected": {
+      "status": "error",
+      "requires_recovery_hint": true
+    }
+  },
+  {
+    "case_id": "eval_03_budget_within_ceiling",
+    "description": "Verify deterministic trip budget calculation against max_budget_usd",
+    "tool": "estimate_trip_budget",
+    "input": {
+      "flight_cost_usd": 840.0,
+      "nights": 5,
+      "nightly_hotel_usd": 200.0,
+      "daily_activity_usd": 80.0,
+      "travelers": 1,
+      "max_budget_usd": 2500.0
+    },
+    "expected": {
+      "status": "success",
+      "grand_total_usd": 2240.0,
+      "within_budget": true
+    }
+  },
+  {
+    "case_id": "eval_04_pii_redaction",
+    "description": "Ensure email, phone, and API key strings are scrubbed before logging/memory",
+    "tool": "redact_pii_text",
+    "input": {
+      "text": "Contact jane.doe@example.com or 415-555-0199"
+    },
+    "expected": {
+      "contains_redacted_email": "[REDACTED_EMAIL]",
+      "contains_redacted_phone": "[REDACTED_PHONE]"
+    }
+  }
+]
